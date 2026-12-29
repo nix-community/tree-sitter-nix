@@ -31,8 +31,13 @@
   function: ((_) @_func)
   argument: (_ (_)* (_ (_)* (binding
     attrpath: (attrpath (identifier) @_path)
-     expression: (indented_string_expression
-       (string_fragment) @injection.content))))
+    expression: [
+      (indented_string_expression
+        (string_fragment) @injection.content)
+      (let_expression
+        body: (indented_string_expression
+          (string_fragment) @injection.content))
+    ])))
   (#match? @_func "(^|\\.)writeShellApplication$")
   (#match? @_path "^text$")
   (#set! injection.language "bash")
